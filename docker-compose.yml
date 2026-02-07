@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  project-service:
+    build: ./project-service
+    container_name: project-service
+    ports:
+      - "5001:5001"
+    networks:
+      - red-proyectos
+
+  notification-service:
+    build: ./notification-service
+    container_name: notification-service
+    ports:
+      - "5002:5002"
+    networks:
+      - red-proyectos
+
+  client:
+    build: ./client
+    container_name: cliente-react
+    ports:
+      - "3000:3000"
+    stdin_open: true
+    tty: true
+    depends_on:
+      - project-service
+      - notification-service
+    networks:
+      - red-proyectos
+
+networks:
+  red-proyectos:
+    driver: bridge
